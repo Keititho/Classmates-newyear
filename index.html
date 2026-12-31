@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Happy New Year Classmates</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(
+        circle, #182e59, #090b20, #030510
+    );
+    color: white;
+    overflow-x: hidden;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 550px;
+    padding: 35px 22px;
+    margin: 30px 0;
+    border-radius: 25px;
+    border: 2px solid gold;
+    background: rgba(10, 20, 45, 0.92);
+    box-shadow: 0 0 35px #ffd70055;
+    animation: entrance 2s ease;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 35px;
+    color: gold;
+    text-shadow: 0 0 20px #ffd700;
+}
+
+h2 {
+    color: #66eaff;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.year {
+    font-size: 60px;
+    font-weight: bold;
+    color: white;
+    text-shadow:
+        0 0 10px cyan,
+        0 0 30px #00bfff;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 15px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(45deg, gold, orange);
+    color: #101020;
+    cursor: pointer;
+    box-shadow: 0 0 20px gold;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#surprise {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    background: #00bfff22;
+    border: 1px solid cyan;
+    animation: entrance 1s ease;
+}
+
+.confetti {
+    position: fixed;
+    top: -30px;
+    animation: fall linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0.4;
+    }
+}
+
+.footer {
+    color: gold;
+    font-style: italic;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+
+    <div style="font-size:65px">🎉</div>
+
+    <h1>Happy New Year!</h1>
+
+    <div class="year">2027</div>
+
+    <h2>To My Amazing Classmates</h2>
+
+    <p>
+        As we welcome a brand-new year, I want
+        to take this opportunity to wish each
+        and every one of you happiness,
+        good health and success.
+    </p>
+
+    <p>
+        Thank you for the laughter, memories,
+        lessons and beautiful moments we have
+        shared together as classmates.
+    </p>
+
+    <p>
+        May 2027 bring us greater opportunities,
+        academic excellence, financial blessings,
+        personal growth and achievements beyond
+        our expectations.
+    </p>
+
+    <p>
+        Let's continue supporting one another,
+        chasing our dreams and creating memories
+        that we will never forget.
+    </p>
+
+    <p>
+        Cheers to friendship, education,
+        success and a brighter future! 🥂
+    </p>
+
+    <button onclick="showSurprise()">
+        Click for a Surprise 🎁
+    </button>
+
+    <div id="surprise">
+        <h2>🌟 We Are More Than Classmates 🌟</h2>
+
+        <p>
+            We are a team, a family of friends
+            and future professionals.
+        </p>
+
+        <p>
+            May we all succeed in our studies
+            and achieve everything we have
+            been working towards.
+        </p>
+
+        <h2>Happy New Year 2027! 🎊</h2>
+    </div>
+
+    <div class="footer">
+        With best wishes,<br>
+        Your fellow classmate ❤️
+    </div>
+
+</div>
+
+<script>
+// Confetti
+function createConfetti() {
+    const symbols = ["🎉","🎊","⭐","✨","🎈"];
+
+    const item = document.createElement("div");
+
+    item.className = "confetti";
+    item.innerText =
+        symbols[Math.floor(Math.random()*symbols.length)];
+
+    item.style.left = Math.random()*100 + "vw";
+    item.style.fontSize =
+        (15 + Math.random()*20) + "px";
+
+    item.style.animationDuration =
+        (4 + Math.random()*5) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 9000);
+}
+
+setInterval(createConfetti, 450);
+
+// Fireworks
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+function firework(x, y) {
+    const color =
+        `hsl(${Math.random()*360},100%,65%)`;
+
+    for(let i=0;i<70;i++) {
+        const angle = Math.PI*2*i/70;
+        const speed = 2 + Math.random()*5;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle)*speed,
+            vy: Math.sin(angle)*speed,
+            life: 1,
+            color: color
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles = particles.filter(p => p.life > 0);
+
+    particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.life -= 0.012;
+
+        ctx.globalAlpha = Math.max(0,p.life);
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,3,0,Math.PI*2);
+        ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+setInterval(() => {
+    firework(
+        Math.random()*canvas.width,
+        Math.random()*canvas.height*0.6
+    );
+}, 1500);
+
+// Surprise button
+function showSurprise() {
+    document.getElementById("surprise").style.display =
+        "block";
+
+    for(let i=0;i<8;i++) {
+        setTimeout(() => {
+            firework(
+                Math.random()*canvas.width,
+                Math.random()*canvas.height*0.6
+            );
+        },i*250);
+    }
+}
+
+// Opening fireworks
+for(let i=0;i<5;i++) {
+    setTimeout(() => {
+        firework(
+            Math.random()*canvas.width,
+            Math.random()*canvas.height*0.6
+        );
+    },i*400);
+}
+</script>
+
+</body>
+</html>
